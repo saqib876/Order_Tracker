@@ -933,7 +933,9 @@ export async function sehatLo(): Promise<Sehat> {
     tables,
     settings: {
       DEPLOY_NAAM: process.env.DEPLOY_NAAM || '(likha nahi — purana hi samjhein)',
-      AI_MODE: process.env.AI_MODE || 'check (default)',
+      // Code ka asli default 'full' hai (aiMode() dekhein) — yahan pehle
+      // ghalti se 'check' likha aata tha, jo safhe par ghalat khabar deta tha.
+      AI_MODE: process.env.AI_MODE || 'full (default)',
       AI_PROVIDER: process.env.AI_PROVIDER || 'gemini (default)',
       MAX_REPLIES_PER_DAY: Number(process.env.MAX_REPLIES_PER_DAY) || 4,
       HUMAN_PAUSE_HOURS: Number(process.env.HUMAN_PAUSE_HOURS) || 2,
