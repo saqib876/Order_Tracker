@@ -249,6 +249,14 @@ async function fetchCourier(tracking) {
     throw new Error('courier ne JSON nahi diya: ' + body.slice(0, 60));
   }
 
+  // Courier kharabi ki soorat mein bhi 200 hi bhejta hai, bas andar
+  // {"error":true,...} likh deta hai. Ise khamoshi se "koi khabar nahi"
+  // samajh lena khatarnak hai — parcel chalta rahega aur Shopify mein
+  // kuch darj na hoga. Is liye isay saaf khata ginte hain.
+  if (rows && !Array.isArray(rows) && rows.error) {
+    throw new Error('courier: ' + String(rows.message || 'error'));
+  }
+
   if (!Array.isArray(rows)) return [];
 
   return rows

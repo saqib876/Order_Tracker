@@ -35,7 +35,21 @@ jobs:
         env:
           SHOPIFY_TOKEN: ${{ secrets.SHOPIFY_TOKEN }}
           SHOPIFY_STORE: be6fc4-ea.myshopify.com
-          COURIER_API: https://order-tracker-sigma.vercel.app/api/courier
+          # SEEDHA courier se — beech mein Vercel nahi.
+          #
+          # Pehle ye call humare apne server (/api/courier) se guzarti thi.
+          # Wo raasta WEBSITE ke liye banaya gaya tha: browser doosre
+          # domain ko seedha nahi poochh sakta (CORS), is liye website ko
+          # beech mein apna server chahiye.
+          #
+          # Ye script browser nahi, GitHub ka server hai — use koi rukawat
+          # nahi. Beech mein Vercel ko daalne ka matlab sirf itna tha ke
+          # har 30 minute, har chalte hue parcel par ek Vercel function
+          # chale. Mahine mein ye laakhon call ban jate the aur Hobby plan
+          # ki CPU limit yahin khatam hui.
+          #
+          # Website ka /api/courier jyun ka tyun hai — wo abhi bhi chahiye.
+          COURIER_API: https://cod.callcourier.com.pk/api/CallCourier/GetTackingHistory
 
           # 21 din kaafi hai — is se purana parcel transit mein nahi hota
           DAYS: '21'
