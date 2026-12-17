@@ -15,12 +15,15 @@
 
 import type { ReactNode } from 'react'
 import { ThemeBoot } from './ThemeBits'
+import { DeployBadge } from './DeployBadge'
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <ThemeBoot />
       {children}
+      {/* Kone mein chhota nishan — ye kaun sa server hai (spare ya purana) */}
+      <DeployBadge />
     </>
   )
 }

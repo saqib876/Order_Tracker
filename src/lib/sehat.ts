@@ -932,6 +932,7 @@ export async function sehatLo(): Promise<Sehat> {
     nayeKhane,
     tables,
     settings: {
+      DEPLOY_NAAM: process.env.DEPLOY_NAAM || '(likha nahi — purana hi samjhein)',
       AI_MODE: process.env.AI_MODE || 'check (default)',
       AI_PROVIDER: process.env.AI_PROVIDER || 'gemini (default)',
       MAX_REPLIES_PER_DAY: Number(process.env.MAX_REPLIES_PER_DAY) || 4,
